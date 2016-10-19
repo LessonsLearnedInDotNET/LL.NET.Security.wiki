@@ -29,3 +29,13 @@ Domain Driven Security
 * Should validate even from "internal sources", such as databases.
 * Primitive types and data structures are not trusted, by default.
 * Instead of using primitive types, create classes that represent their business context and use the context to apply validation to the values they store. Doing so means that they become domain objects which have built in validation. These objects should be immutable, so that once they are validated and constructed, they cannot be changed into an invalid state.
+* Instead of creating invalid objects that are floating around your system and causing errors that are unusual, you can purposefully fail if the data is invalid and prevent those invalid objects from being created.
+* Domain validation also notifies you immediately if you forgot to validate something. If you ever see a primitive type being passed into a method, you should consider that a failure. Only domain objects should be passed around in the system. * Domain objects also allow developers to lean on the type system. Objects are cheap. Don't be afraid to create a lot of domain objects.
+
+Domain Driven Design Benefits
+* All domain objects are valid by convention
+* Seeing primitive type objects is an indication that validation has not occurred
+* Domain objects ensures developers don't make mistakes when passing variables to methods.
+
+Nullable Objects
+* Use Optional<T> so that is immediately apparent that an object can be null and forces the developer to handle conditions where it is null.
