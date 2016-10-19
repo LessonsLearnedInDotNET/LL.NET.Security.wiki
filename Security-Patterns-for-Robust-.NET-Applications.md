@@ -38,4 +38,8 @@ Domain Driven Design Benefits
 * Domain objects ensures developers don't make mistakes when passing variables to methods.
 
 Nullable Objects
-* Use Optional<T> so that is immediately apparent that an object can be null and forces the developer to handle conditions where it is null.
+* Use Optional<T> so that is immediately apparent that an object can be null and forces the developer to handle conditions where it is null. Note: this is intended for use at the anticorruption layer between external services, such as APIs, database calls, etc. It is not beneficial to use this class within the domain once objects have been created for domain use.
+* Its better to throw an exception than to return null. Allow your system to fail early rather than trying to work it around by introducing poor state management. The caller of a method always expects a valid object to be returned or an exception to be thrown.
+
+Untrusted Pattern
+*Annotate objects that are not trusted using Untrusted<T>
